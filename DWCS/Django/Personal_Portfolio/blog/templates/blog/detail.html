@@ -1,0 +1,9 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block content %}
+<h1> {{ blog.title }}</h1>
+<p>{{ blog.date}}</p>
+<p>{{blog.description}}</p>
+
+<a href="{% url 'blog:all_blogs' %}">List of Blogs</a>
+{% endblock %}

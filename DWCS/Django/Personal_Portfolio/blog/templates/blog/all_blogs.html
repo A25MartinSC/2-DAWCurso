@@ -1,6 +1,9 @@
 <h1>Blogs</h1>
+<h2>We have published {{blogs.count }} blog{{blogs.count|pluralize}}</h2>
 {% for blog in blogs %}
-<h3>{{ blog.title }}</h3>
-<p>{{ blog.date|date:'M d Y' }}</p>
-<p>{{ blog.description }}</p>
+<a href="{% url 'blog:detail' blog.id %}">
+  <h3>{{ blog.title }}</h3>
+</a>
+<p>{{ blog.date|date:'d F Y'|upper }}</p>
+<p>{{ blog.description|truncatechars:20 }}</p>
 {% endfor %}

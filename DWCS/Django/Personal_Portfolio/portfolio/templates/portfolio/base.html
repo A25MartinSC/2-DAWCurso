@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <style>
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #263238;
+      padding: 0 1em;
+    }
+
+    .logo {
+      color: white;
+      font-weight: bold;
+      font-size: 1.4em;
+    }
+
+    .perrillo {
+      width: 400px;
+    }
+
+    nav {
+      display: flex;
+    }
+
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 1em;
+    }
+
+    nav a:hover {
+      background-color: #455a64;
+    }
+
+    section {
+      margin-top: 20px;
+    }
+
+    .proxecto {
+      display: flex;
+      gap: 1em;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <div class="logo">MyWeb</div>
+    <nav>
+      <a href="{% static 'portfolio/resume.pdf' %}">Resume</a> |
+      <a href="{% url 'blog:all_blogs' %}">Blog</a> |
+      <a href="">Contact</a> |
+    </nav>
+
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+
+</html>
