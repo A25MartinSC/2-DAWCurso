@@ -4,6 +4,6 @@
 <a href="{% url 'blog:detail' blog.id %}">
   <h3>{{ blog.title }}</h3>
 </a>
-<p>{{ blog.date|date:'d F Y'|upper }}</p>
+<p>{{ blog.date|date:'M d Y'|upper }}</p>
 <p>{{ blog.description|truncatechars:20 }}</p>
 {% endfor %}

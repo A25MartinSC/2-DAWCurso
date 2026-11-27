@@ -3,7 +3,9 @@
   You can adapt it for news/templates/news/detail.html.
   Replace every comment with your Django variables and tags. All this goes inside the content block.
 -->
-
+{% extends "base.html"%}
+{% load static %}
+{% block content %}
 <div class="row g-4">
   <div class="col-md-6">
     <img src="" class="detail-img" alt=""> <!-- photo url and name -->
@@ -28,3 +30,4 @@
     <a href="" class="btn btn-outline-secondary mt-3">Back</a> <!-- url to the home page -->
   </div>
 </div>
+{% endblock %}
