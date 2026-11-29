@@ -16,8 +16,8 @@
 
   <nav class="navbar navbar-expand-lg bg-success" data-bs-theme="dark">
     <div class="container">
-      <!-- TODO 1: link to the home page -->
-      <a class="navbar-brand d-flex align-items-center" href="">
+
+      <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
         <img src="{% static 'images/logo.png' %}" alt="Logo" class="logo me-2">
         Animal Shelter
       </a>
@@ -27,10 +27,8 @@
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav ms-auto">
-          <!-- TODO 3: link to the home page -->
-          <li class="nav-item"><a class="nav-link" href="#">Animals</a></li>
-          <!-- TODO 4: link to the news list (it is in the news app) -->
-          <li class="nav-item"><a class="nav-link" href="#">News</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Animals</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'news:all_posts' %}">News</a></li>
         </ul>
       </div>
     </div>

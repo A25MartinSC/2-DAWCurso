@@ -1,14 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
+{% block content %}
+<h1 class="h3 mb-3">News</h1>
+<p class="text-body-secondary">The shelter has published {{ posts|length }} news items.</p>
 
-<body>
-  <h1>News</h1>
-</body>
-
-</html>
+<div class="row row-cols-1 g-4">
+  {% for post in posts %}
+  <div class="col">
+    <div class="card h-100 shadow-sm">
+      {% if post.image %}
+      <img src="{{ post.image.url }}" class="card-img-top" alt="{{ post.title }}">
+      {% endif %}
+      <div class="card-body">
+        <h2 class="card-title h5">{{ post.title }}</h2>
+        <p class="text-body-secondary small">{{ post.date|date:"d/m/Y" }}</p>
+        <p class="card-text">{{ post.body|truncatechars:100 }}</p>
+        <a href="{% url 'news:detail' post.id %}" class="btn btn-success">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>There are no news yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -23,7 +23,7 @@ from animals import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
-    path('detail/', views.detail, name='detail'),
+    path('detail/<int:animal_id>/', views.detail, name='detail'),
     path('news/', include('news.urls')),
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

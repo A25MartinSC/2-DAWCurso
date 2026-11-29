@@ -8,26 +8,26 @@
 {% block content %}
 <div class="row g-4">
   <div class="col-md-6">
-    <img src="" class="detail-img" alt=""> <!-- photo url and name -->
+    <img src="{{ animal.photo.url }}" class="detail-img" alt="">
   </div>
   <div class="col-md-6">
-    <h1></h1> <!-- name -->
+    <h1> {{animal.name}}</h1>
 
-    <!-- if the animal is adopted: -->
+    {% if animal.adopted %}
     <span class="badge text-bg-secondary mb-3">Adopted</span>
-    <!-- else: -->
+    {% else %}
     <span class="badge text-bg-success mb-3">Waiting for a home</span>
-    <!-- end if -->
+    {% endif %}
 
     <ul class="list-unstyled">
-      <li><strong>Species:</strong> </li>
-      <li><strong>Age:</strong> </li>
-      <li><strong>Arrival date:</strong> </li> <!-- format: dd/mm/yyyy -->
+      <li><strong>Species:</strong> {{ animal.species }} </li>
+      <li><strong>Age:</strong> {{ animal.age }} </li>
+      <li><strong>Arrival date:</strong> {{ animal.arrival_date|date:"d/m/Y" }}</li>
     </ul>
 
-    <p></p> <!-- description -->
+    <p>{{animal.description}}</p>
 
-    <a href="" class="btn btn-outline-secondary mt-3">Back</a> <!-- url to the home page -->
+    <a href="{% url 'home' %}" class="btn btn-outline-secondary mt-3">Back</a>
   </div>
 </div>
 {% endblock %}

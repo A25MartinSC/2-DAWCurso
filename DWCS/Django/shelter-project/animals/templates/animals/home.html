@@ -22,8 +22,8 @@
         <h5 class="card-title">{{animal.name}}</h5>
         <h6 class="card-subtitle mb-2 text-body-secondary">{{animal.species}}, {{animal.age}} years</h6>
         <p class="card-text">{{animal.description|truncatechars:25}}</p>
-        <a href="" class="btn btn-success">See more</a>
-        <!-- url to the news detail -->
+        <a href="{% url 'detail' animal.id %}" class="btn btn-success">See more</a>
+
       </div>
     </div>
   </div>
@@ -36,7 +36,8 @@
 
 <div class="list-group">
   {% for post in latest_posts %}
-  <a href="" class="list-group-item list-group-item-action"> <!-- url to the news detail -->
+  <a href="{% url 'news:detail' post.id %}" class="list-group-item list-group-item-action">
+
     <div class="d-flex justify-content-between">
       <h3 class="h6 mb-1">{{post.title}}</h3>
       <small class="text-body-secondary">{{post.date}}</small>
@@ -46,6 +47,6 @@
   {% endfor %}
 </div>
 
-<a href="" class="btn btn-outline-success mt-3">All news</a> <!-- url to the news list -->
+<a href="{% url 'news:all_posts' %}" class="btn btn-outline-success mt-3">All news</a>
 
 {% endblock %}
