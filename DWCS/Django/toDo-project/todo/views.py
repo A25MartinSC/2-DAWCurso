@@ -46,8 +46,15 @@ def loginuser(request):
       return redirect('currenttodos')
 
 @login_required
-def currenttodos():
-  return 
+def currenttodos(request):
+ return render(request, 'todo/currenttodos.html')
+
+@login_required
+def logoutuser(request):
+ if request.method == 'POST':
+  logout(request)
+ return redirect('home')
+
 
 def currenttodos(request):
   return render(request, 'todo/currenttodos.html')
