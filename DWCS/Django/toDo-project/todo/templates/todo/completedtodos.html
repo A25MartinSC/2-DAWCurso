@@ -1,0 +1,20 @@
+{% extends 'todo/base.html' %}
+{% block content %}
+
+{% if todos %}
+<h1> {{todos.count}} Completed Todo{{todos.count|pluralize}} </h1>
+<ul>
+  {% for todo in todos %}
+  <li><a href="{% url 'viewtodo' todo.id %}">
+      {% if todo.important %}<b>{% endif %}
+        {{todo.title}} -
+        {{todo.datecompleted}}
+        {% if todo.important %}</b>{% endif %}
+    </a></li>
+  {% endfor %}
+</ul>
+{% else %}
+<h1>You don't have any completed todos.</h1>
+{% endif %}
+
+{% endblock %}

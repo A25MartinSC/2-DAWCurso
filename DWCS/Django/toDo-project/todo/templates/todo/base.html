@@ -14,16 +14,19 @@
   Logged in as {{user.username}}
   <br>
 
+  <br><a href="{% url 'createtodo' %}">Create todo</a><br>
+  <br><a href="{% url 'currenttodos' %}">Current todos</a><br>
+  <br><a href="{% url 'completedtodos' %}">Completed todos</a><br><br>
+
   <form action="{% url 'logoutuser' %}" method="post">
     {% csrf_token %}
-    <button type="submit">Logout</button>
+    <br> <button type="submit">Logout</button>
   </form>
 
   {% else %}
 
-  <a href="{% url 'signupuser' %}">Sign up</a>
-  <br>
-  <a href="{% url 'loginuser' %}">Log in</a>
+  <br><a href="{% url 'signupuser' %}">Sign up</a><br>
+  <br><a href="{% url 'loginuser' %}">Log in</a><br>
 
   {% endif %}
 
