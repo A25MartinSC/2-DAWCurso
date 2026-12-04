@@ -1,0 +1,60 @@
+/* Animal Shelter - general styles (project-level static file) */
+
+.logo {
+  height: 40px;
+  width: auto;
+}
+
+.banner {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: .5rem;
+}
+
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+.detail-img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: .5rem;
+}
+
+/* Task 2: small pictures in tables */
+.thumb {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: .25rem;
+}
+
+/* Task 2: make the fields of {{ form.as_p }} look like Bootstrap fields */
+form p input:not([type=checkbox]):not([type=file]),
+form p textarea,
+form p select {
+  display: block;
+  width: 100%;
+  padding: .375rem .75rem;
+  border: 1px solid #ced4da;
+  border-radius: .375rem;
+}
+
+form p textarea {
+  height: 8rem;
+}
+
+form p label {
+  font-weight: 600;
+  margin-bottom: .25rem;
+  display: block;
+}
+
+form .helptext,
+form p ul {
+  font-size: .85rem;
+  color: #6c757d;
+}
