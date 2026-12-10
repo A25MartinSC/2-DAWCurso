@@ -26,7 +26,24 @@
     </ul>
 
     <p>{{animal.description}}</p>
+    {% if user == animal.user %}
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <a href="{% url 'edit_animal' animal.id %}" class="btn btn-primary">Edit</a>
 
+
+      <form method="POST" action=""> <!-- url to adopt this animal -->
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success">Mark as adopted</button>
+      </form>
+
+
+
+      <form method="POST" action=""> <!-- url to delete this animal -->
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </form>
+    </div>
+    {% endif %}
     <a href="{% url 'home' %}" class="btn btn-outline-secondary mt-3">Back</a>
   </div>
 </div>

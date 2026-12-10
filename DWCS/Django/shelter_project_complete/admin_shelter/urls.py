@@ -23,7 +23,14 @@ from animals import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
+
+
+
     path('detail/<int:animal_id>/', views.detail, name='detail'),
+    path('create/', views.create_animal, name='create_animal'),
+    path('edit/<int:animal_id>', views.edit_animal, name='edit_animal'),
+
+
     path('news/', include('news.urls')),
     path('accounts/', include('accounts.urls')),
 ]

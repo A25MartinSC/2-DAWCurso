@@ -33,7 +33,8 @@
           <li class="nav-item"><a class="nav-link" href="{% url 'news:all_posts' %}">News</a></li>
 
           {% if user.is_authenticated %}
-          <li class="nav-item"><a class="nav-link" href="#">Add animal</a></li> <!-- TODO: create an animal -->
+          <li class="nav-item"><a class="nav-link" href="{% url 'create_animal' %}">Add animal</a></li>
+          <!-- TODO: create an animal -->
           <li class="nav-item"><a class="nav-link" href="#">My animals</a></li> <!-- TODO: my animals -->
           <li class="nav-item"><a class="nav-link" href="#">Write news</a></li> <!-- TODO: create a news item -->
 

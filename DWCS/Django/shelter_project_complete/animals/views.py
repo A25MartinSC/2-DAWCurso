@@ -1,6 +1,8 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import redirect, render, get_object_or_404
 from .models import Animal
 from news.models import Post
+from django.contrib.auth.decorators import login_required
+from .forms import AnimalForm
 
 # Create your views here.
 def home(request):
@@ -15,3 +17,31 @@ def detail(request, animal_id):
   return render(request, 'animals/detail.html', {'animal': animal})
 
 
+@login_required
+def create_animal(request):
+  if request.method == 'GET':
+    return render(request, 'animals/create_animal.html', {'form':AnimalForm(), 'title': 'Add a new animal'})
+  else:
+    try:
+      form = AnimalForm(request.POST, request.FILES)
+      newanimal = form.save(commit=False)
+      newanimal.user = request.user
+      newanimal.save()
+      return redirect('home')
+    except ValueError:
+      return render(request, 'animals/create_animal.html', {'form': AnimalForm(), 'error':'Bad info'})
+
+
+@login_required
+def edit_animal(request, animal_id ):
+  animal = get_object_or_404(Animal, pk=animal_id, user=request.user)
+  if request.method == 'GET':
+   form = AnimalForm(instance=animal)
+   return render(request, 'animals/edit_animal.html', {'animal':animal, 'form':form})
+  else:
+    try:
+      form = AnimalForm(request.POST, request.FILES, instance=animal) 
+      form.save()
+      return redirect('home')
+    except ValueError:
+      return render(request, 'animals/edit_animal.html', {'animal':animal, 'form':form, 'error':'Bad info'})
