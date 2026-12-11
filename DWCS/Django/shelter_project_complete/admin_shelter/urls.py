@@ -24,13 +24,17 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
 
-
-
+#Animals
     path('detail/<int:animal_id>/', views.detail, name='detail'),
     path('create/', views.create_animal, name='create_animal'),
     path('edit/<int:animal_id>', views.edit_animal, name='edit_animal'),
+    path('delete/<int:animal_id>', views.delete_animal, name='delete_animal'),
+    path('adopt/<int:animal_id>', views.adopt_animal, name='adopt_animal'),
+    path('my_animals/', views.my_animals, name='my_animals'),
+    path('adopted/', views.adopted_animals, name='adopted_animals'),
 
 
+#News
     path('news/', include('news.urls')),
     path('accounts/', include('accounts.urls')),
 ]

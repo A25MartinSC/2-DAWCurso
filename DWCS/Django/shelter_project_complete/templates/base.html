@@ -28,15 +28,15 @@
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav ms-auto align-items-lg-center">
           <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Animals</a></li>
-          <!-- TODO: link to the adopted animals page -->
-          <li class="nav-item"><a class="nav-link" href="#">Adopted</a></li>
+
+          <li class="nav-item"><a class="nav-link" href="{% url 'adopted_animals' %}">Adopted</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'news:all_posts' %}">News</a></li>
 
           {% if user.is_authenticated %}
           <li class="nav-item"><a class="nav-link" href="{% url 'create_animal' %}">Add animal</a></li>
-          <!-- TODO: create an animal -->
-          <li class="nav-item"><a class="nav-link" href="#">My animals</a></li> <!-- TODO: my animals -->
-          <li class="nav-item"><a class="nav-link" href="#">Write news</a></li> <!-- TODO: create a news item -->
+
+          <li class="nav-item"><a class="nav-link" href="{% url 'my_animals' %}">My animals</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'news:create_post' %}">Write news</a></li>
 
           {% if user.is_authenticated %}
           <li class="nav-item"><span class="navbar-text mx-2">Hello,{{user.username}}</span></li>
