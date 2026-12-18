@@ -1,0 +1,8 @@
+<ul>
+  {% for book in books %}
+  <li>{{book.title}} ({{book.rating}})</li>
+
+  {% empty %}
+  <li><em>No results</em></li>
+  {% endfor %}
+</ul>
