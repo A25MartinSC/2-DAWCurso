@@ -1,71 +1,76 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render, get_object_or_404
+from django.db.models import Q, Avg, Max, Min, Count
+from .forms import ReviewForm
+
 from .models import *
-from django.db.models import Q, Avg, Max, Min,Count
 
 # Create your views here.
+
 def home(request):
-  return render(request, 'book_outlet/home.html')
+    return render(request, 'book_outlet/home.html')
+
+def add_review_v1(request, pk):
+    book = get_object_or_404(Book, pk=pk)
+    if request.method == 'POST':
+        form = ReviewForm(request.POST)
+        if form.is_valid():
+            review = Review(
+                book = book,
+                user_name = form.cleaned_data['username'],
+                review_text = form.cleaned_data['review_text'],
+                rating=form.cleaned_data['rating']
+            )
+            review.save()
+            return redirect('book_outlet:thank_you')
+    else:
+        form = ReviewForm()
+    return render (request, 'book_outlet/review_form.html', {'form':form, 'book':book})
+
+def thankYouView(request):
+    return render(request, 'book_outlet/thank_you.html')
 
 def queries(request):
-  context={
-    #BASIC QUERIES
-    'all_books': Book.objects.all(),
+    context = {
+        'all_books': Book.objects.all(),
+        'bestsellers': Book.objects.filter(is_bestselling=True),
+        'fails': Book.objects.filter(is_bestselling=False),
+        'one_book': Book.objects.filter(pk=1).first(),
+        'rating4': Book.objects.filter(rating__gte=4),
+        # gte es greater than / equal
+        'potter': Book.objects.filter(title__icontains='potter'),
+        # i es para que ignore mayusculas o minusculas
+        'startsWithThe': Book.objects.filter(title__startswith='The'),
+        'rating_range_1_3': Book.objects.filter(rating__range=(1,3)),
+        'nullAuthor': Book.objects.filter(author__isnull = True),
+        'orderRatingMostToLeast': Book.objects.order_by('-rating', 'title',)[:7],
+        'and_query': Book.objects.filter(rating__gte=4, is_bestselling=True),
+        'or_query': Book.objects.filter(Q(rating=5) | Q(title__icontains='potter')),
+        'notRating5':Book.objects.filter(~Q(rating = 5)),
+        'mixedQuery': Book.objects.filter(Q(title__icontains='potter') & (Q(is_bestselling = True)) | (Q(rating__gt = 3))),
 
-    'bestsellers': Book.objects.filter(is_bestselling=True),
+        #Querys across relationships
+        'books_by_rowling':Book.objects.filter(author__last_name = 'Rowling'),
+        'books_from_madrid_authors': Book.objects.filter(author__address__city = 'Madrid'),
+        'books_published_in_spain': Book.objects.filter(published_countries__code='ES'),
 
-    'Notbestsellers': Book.objects.filter(is_bestselling=False),
+        #Queries across relationships (backwards: using related_name)
+        'authors_with_bestsellers': Author.objects.filter(books__is_bestselling=True).distinct(),
+        'countries_with_rowling': Country.objects.filter(books__author__last_name='Rowling').distinct(),
+        'books_with_5_star_review':Book.objects.filter(reviews__rating=5).distinct(),
 
-    'one_book': Book.objects.filter(pk=1).first(),
+        #Aggregation
+        'stats': Book.objects.aggregate(
+            avg_rating=Avg('rating'),
+            max_rating=Max('rating'),
+            min_rating=Min('rating'),
+            num_books=Count('id'),
+        ),
 
-    # CONDITIONS on queries
-
-    'ratingAlto': Book.objects.filter(rating__gte=4),
-    #gte = greater than equal
-
-    'booksPotter': Book.objects.filter(title__icontains='potter'),
-    #La 'i' hace que se ignoren mayus o minus
-
-    'booksThe': Book.objects.filter
-    (title__startswith='The'),
-
-    'ratingBajo': Book.objects.filter(rating__range=(1, 3)),
-
-    'noAuthor': Book.objects.filter(author__isnull=True),
-
-    'top3': Book.objects.order_by('-rating','title')[:3],
-
-    #AND / OR
-    'andquery': Book.objects.filter(rating__gte=4, is_bestselling=True),
-
-    'orquery': Book.objects.filter(Q(rating=5) | Q(title__icontains='potter')),
-
-    'notquery': Book.objects.filter(~Q(rating=5)),
-
-    'mixedquery': Book.objects.filter(Q(title__icontains='potter') & (Q(is_bestselling=True)) | Q(rating=3)),
-
-    #Queries across relationships
-
-    'booksRowling': Book.objects.filter(author__last_name='Rowling'),
-
-    'booksMadrid': Book.objects.filter(author__address__city='Madrid'),
-
-    'booksSpain': Book.objects.filter(published_countries__code='ES'),
-
-    #Queries across relationships(backwards)
-
-    'authorsBestsellers': Author.objects.filter(books__is_bestselling=True).distinct(),
-
-    'countryRowling': Country.objects.filter(books__author__last_name='Rowling').distinct(),
-
-    'reviews5': Book.objects.filter(reviews__rating=5).distinct(),
-
-    #AGREGATION
-
-    'stats': Book.objects.aggregate(
-      avg_rating=Avg('rating'),
-      max_rating=Max('rating'),
-      min_rating=Min('rating'),
-      num_books=Count('id'),
-    ),
-  }
-  return render(request, 'book_outlet/queries.html', context)
+        #Task 1
+        'books_4_not_bestsellers': Book.objects.filter(rating__gte=4, is_bestselling=False),
+        'books_published_france_uk': Book.objects.filter(Q(published_countries__code='FR') | Q(published_countries__code='GB')).distinct(),
+        'authors_without_address':Author.objects.filter(address__isnull=True),
+        # 'number_reviews_and_average_rating':Author.objects.annotate(books__reviews__rating),
+        'reviews_nomvember_newest_to_oldest': Review.objects.filter(created__month=11 , created__year=2026).order_by('-created')
+    }
+    return render(request, 'book_outlet/queries.html', context)

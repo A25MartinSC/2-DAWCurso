@@ -1,0 +1,24 @@
+{% extends 'book_outlet/base.html' %}
+{% block title %}Review{% endblock %}
+{% block content %}
+<h1>Review of "{{book.title}}"</h1>
+
+<form method="POST" novalidate>
+  {% csrf_token %}
+  {% for field in form %}
+
+  <div class="mb-3">
+    {{field.label_tag}}
+    {{field}}
+    {% if field.errors %}
+    <div class="text-danger">{{ field.errors }}</div>
+    {% endif %}
+  </div>
+
+  {% endfor %}
+  <button type="submit">Send</button>
+
+</form>
+
+
+{% endblock %}

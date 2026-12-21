@@ -1,93 +1,119 @@
 {% extends 'book_outlet/base.html' %}
 {% block title %}Queries{% endblock %}
 {% block content %}
-
-
-<h1>Queries (Book.objects)</h1>
-<h3>.all()</h3>
+<h1>Queries</h1>
+<h3>Book.objects.all()</h3>
 {% include 'book_outlet/_books.html' with books=all_books %}
 
-<h3>.filter(is_bestselling=True)</h3>
+<h3>filter(is_bestselling=True)</h3>
 {% include 'book_outlet/_books.html' with books=bestsellers %}
 
-<h3>.filter(is_bestselling=False)</h3>
-{% include 'book_outlet/_books.html' with books=Notbestsellers %}
+<h3>filter(is_bestselling=False)</h3>
+{% include 'book_outlet/_books.html' with books=fails %}
 
-<h3>.filter(pk=1).first()</h3>
-<p>{{ one_book|default:'No book with id 1'}}</p>
+<h3>filter(pk=1).first()</h3>
+{{ one_book|default:'No book with id 1'}}
 
-<h3>.filter(rating__gte=4)</h3>
-{% include 'book_outlet/_books.html' with books=ratingAlto %}
+<h3>filter(rating__gte=4)</h3>
+{% include 'book_outlet/_books.html' with books=rating4 %}
 
-<h3>.filter(title__icontains='potter')</h3>
-{% include 'book_outlet/_books.html' with books=booksPotter %}
+<h3>filter(title__icontains='potter')</h3>
+{% include 'book_outlet/_books.html' with books=potter %}
 
-<h3>.filter(title__startswith='The')</h3>
-{% include 'book_outlet/_books.html' with books=booksThe %}
+<h3>filter(title__istartsWith='The')</h3>
+{% include 'book_outlet/_books.html' with books=startsWithThe %}
 
-<h3>.filter(rating__range=(1, 3))</h3>
-{% include 'book_outlet/_books.html' with books=ratingBajo %}
+<h3>filter(rating__range(1,3))</h3>
+{% include 'book_outlet/_books.html' with books=rating_range_1_3 %}
 
-<h3>.filter(author__isnull=True)</h3>
-{% include 'book_outlet/_books.html' with books=noAuthor %}
+<h3>filter(author__isnull = True)</h3>
+{% include 'book_outlet/_books.html' with books=nullAuthor %}
 
-<h3>.order_by('-rating','title')[:3]</h3>
-{% include 'book_outlet/_books.html' with books=top3 %}
+<h3>order_by('-rating', 'title')</h3>
+{% include 'book_outlet/_books.html' with books=orderRatingMostToLeast %}
 
-<h3>.filter(rating__gte=4, is_bestselling=True)</h3>
-{% include 'book_outlet/_books.html' with books=andquery %}
+<h3>(and query) filter(rating__gte=4, is_bestselling=True)</h3>
+{% include 'book_outlet/_books.html' with books=and_query %}
 
-<h3>.filter(Q(rating__equal=5) | Q(title__icontains='potter'))</h3>
-{% include 'book_outlet/_books.html' with books=orquery %}
+<h3>(or query) filter(Q(rating=5) | Q(title__icontains='potter'))</h3>
+{% include 'book_outlet/_books.html' with books=or_query %}
 
-<h3>.filter(~Q(rating__equal=5))</h3>
-{% include 'book_outlet/_books.html' with books=notquery%}
+<h3>(not query) filter(~Q(rating = 5))</h3>
+{% include 'book_outlet/_books.html' with books=notRating5 %}
 
-<h3>.filter(Q(title__icontains='potter') & (Q(is_bestselling=True)) | Q(rating=3)),</h3>
-{% include 'book_outlet/_books.html' with books=mixedquery%}
+<h3>(mixed query) filter(Q(title__icontains='potter') & (Q(is_bestselling = True)) | (Q(rating__gt = 3)))</h3>
+{% include 'book_outlet/_books.html' with books=mixedQuery %}
 
-<h3>.filter(author__last_name='Rowling')</h3>
-{% include 'book_outlet/_books.html' with books=booksRowling%}
+<h3>filter(author__last_name = 'Rowling')</h3>
+{% include 'book_outlet/_books.html' with books=books_by_rowling %}
 
-<h3>.filter(author__address__city='Madrid')</h3>
-{% include 'book_outlet/_books.html' with books=booksMadrid%}
+<h3>filter(author__city = 'Madrid')</h3>
+{% include 'book_outlet/_books.html' with books=books_from_madrid_authors %}
 
-<h3>.filter(published_countries__code='ES')</h3>
-{% include 'book_outlet/_books.html' with books=booksSpain%}
+<h3>filter(published_countries__code='ES')</h3>
+{% include 'book_outlet/_books.html' with books=books_published_in_spain %}
 
-
-<h3>Author.objects.filter(books__isbestselling=True).distinct()</h3>
+<h3>Author.objects.filter(books__is_bestselling=True)</h3>
 <ul>
-  {% for author in authorsBestsellers %}
-  <li>{{author}}</li>
+  {% for author in authors_with_bestsellers %}
+  <li>{{ author }} </li>
   {% endfor %}
 </ul>
 
 <h3>Country.objects.filter(books__author__last_name='Rowling').distinct()</h3>
 <ul>
-  {% for country in countryRowling %}
-  <li>{{country}}</li>
+  {% for country in countries_with_rowling %}
+  <li>{{ country }} </li>
   {% endfor %}
 </ul>
 
 <h3>Book.objects.filter(reviews__rating=5).distinct()</h3>
-{% include 'book_outlet/_books.html' with books=reviews5 %}
-
-<h3>aggregate(...)</h3>
 <ul>
-  <li>
-    Books: {{stats.num_books}}
-  </li>
-  <li>
-    Average Rating: {{stats.avg_rating|floatformat:2}}
-  </li>
-  <li>
-    Max: {{stats.max_rating}}
-  </li>
-  <li>
-    Min: {{stats.min_rating}}
-  </li>
+  {% for book in books_with_5_star_review %}
+  <li>{{ book }} </li>
+  {% endfor %}
 </ul>
+
+<h3>Aggregate(...)</h3>
+<ul>
+  <li>Books: {{ stats.num_books }}</li>
+  <li>Average rating: {{ stats.avg_rating|floatformat:2 }}</li>
+  <li>Max: {{ stats.max_rating }}</li>
+  <li>Min: {{ stats.min_rating }}</li>
+</ul>
+
+<h2>---------------------------------------------------------</h2>
+<h2>Task 1</h2>
+
+<h3>Books with a rating of 4 or more that are not bestsellers</h3>
+{% include 'book_outlet/_books.html' with books=books_4_not_bestsellers %}
+
+<h3>Books published in France or UK, without repetitions</h3>
+{% include 'book_outlet/_books.html' with books=books_published_france_uk %}
+
+<h3>Authors who dont have address</h3>
+<ul>
+  {% for author in authors_without_address %}
+  <li>{{ author }} </li>
+  {% endfor %}
+</ul>
+
+<h3>The number of reviews and the average review rating of each author’s books</h3>
+{% include 'book_outlet/_books.html' with books=number_reviews_and_average_rating %}
+
+<h3>Reviews written in November, newest to oldest</h3>
+<ul>
+  {% for review in reviews_nomvember_newest_to_oldest %}
+  <li>{{ review }} </li>
+  {% endfor %}
+</ul>
+
+
+
+
+
+
+
 
 
 {% endblock %}
